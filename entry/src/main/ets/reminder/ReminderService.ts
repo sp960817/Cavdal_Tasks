@@ -12,7 +12,6 @@ import { WidgetUpdater } from '../widget/WidgetUpdater';
 
 const REMINDER_SLOT_TYPE = notificationManager.SlotType.SERVICE_INFORMATION;
 const ALL_DAYS_OF_WEEK: number[] = [1, 2, 3, 4, 5, 6, 7];
-const BUNDLE_NAME = 'com.example.cavdal_tasks';
 const ENTRY_ABILITY = 'EntryAbility';
 // Zero selects the ordinary system notification tone/vibration instead of
 // running the agent reminder's timed ringing/vibration loop.
@@ -290,7 +289,7 @@ export class ReminderService {
         }
       ],
       wantAgent: {
-        pkgName: BUNDLE_NAME,
+        pkgName: this.context.applicationInfo.name,
         abilityName: ENTRY_ABILITY
       },
       dateTime: {

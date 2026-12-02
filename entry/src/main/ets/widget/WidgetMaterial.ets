@@ -9,5 +9,5 @@ export function widgetMaterialBlur(style: string): BlurStyle {
   if (style === 'thin') return BlurStyle.BACKGROUND_THIN;
   if (style === 'regular') return BlurStyle.BACKGROUND_REGULAR;
   if (style === 'thick') return BlurStyle.BACKGROUND_THICK;
-  return BlurStyle.NONE;
+  return BlurStyle.COMPONENT_ULTRA_THIN;
 }

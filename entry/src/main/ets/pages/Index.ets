@@ -14,6 +14,8 @@ import { TaskCards } from '../components/home/TaskCards';
 import { WidgetAppearanceCard, widgetBlurLabel } from '../components/settings/WidgetAppearanceCard';
 import { taskSheetOptions } from '../components/common/MaterialStyles';
 
+const MIN_NAVIGATION_CLEARANCE = 28;
+
 @Entry
 @Component
 struct Index {
@@ -64,6 +66,8 @@ struct Index {
     bottom: { anchor: '__container__', align: VerticalAlign.Bottom },
   };
   @StorageProp('statusBarHeight') statusBarHeight: number = 0;
+  @StorageProp('systemBottomBarHeight') systemBottomBarHeight: number = 0;
+  @StorageProp('navigationIndicatorHeight') navigationIndicatorHeight: number = 0;
 
   private uiContext: UIContext = this.getUIContext();
   private context: common.UIAbilityContext = this.requireHostContext();
@@ -587,8 +591,8 @@ struct Index {
         Column({ space: 10 }) {
           Image($r('app.media.cat_idle')).width(156).height(146).objectFit(ImageFit.Contain)
             .accessibilityLevel('no')
-          Text('欢迎来到拾序').fontSize(28).fontWeight(FontWeight.Bold).fontColor($r('app.color.text_primary'))
-          Text('连接后，本机待办将同步到你选择的日历。')
+          Text('欢迎来到豆子待办').fontSize(28).fontWeight(FontWeight.Bold).fontColor($r('app.color.text_primary'))
+          Text('连接支持待办事项（VTODO）的 CalDAV 服务，即可同步本机与日历中的待办。')
             .fontSize(13).fontColor($r('app.color.text_secondary')).textAlign(TextAlign.Center)
         }.width('100%').padding({ top: 12, bottom: 12 })
       }
@@ -1246,9 +1250,9 @@ struct Index {
     Column() {
       Row() {
         Column({ space: 3 }) {
-          Text(this.selectedTabIndex === 1 ? '设置' : '拾序')
+          Text(this.selectedTabIndex === 1 ? '设置' : $r('app.string.app_name'))
             .fontSize(30).fontWeight(FontWeight.Bold).fontColor($r('app.color.text_primary'))
-          Text(this.selectedTabIndex === 1 ? '拾序 · 猫咪手帐' : this.dateHeading())
+          Text(this.selectedTabIndex === 1 ? 'CalDAV 待办同步' : this.dateHeading())
             .fontSize(12).fontColor($r('app.color.text_secondary'))
         }.alignItems(HorizontalAlign.Start).layoutWeight(1)
 
@@ -1296,10 +1300,12 @@ struct Index {
         .barOverlap(true)
         .barHeight(this.tabBarHeight)
         .barFloatingStyle({
-          barBottomMargin: 24,
+          barBottomMargin: 0,
+          maskColor: Color.Transparent,
           adaptToHandedness: true,
           systemMaterial: new uiMaterial.ImmersiveMaterial({
             colorInvert: false,
+            applyShadow: false,
             interactive: true,
             lightEffect: { color: $r('app.color.accent') }
           })
@@ -1319,7 +1325,8 @@ struct Index {
         .barOverlap(true)
         .barHeight(60)
         .barFloatingStyle({
-          barBottomMargin: 24,
+          barBottomMargin: 0,
+          gradientMask: { maskColor: Color.Transparent },
           adaptToHandedness: true,
           lightColor: $r('app.color.accent'),
           systemMaterialEffect: {
@@ -1362,6 +1369,11 @@ struct Index {
       }
       .width('100%')
       .height('100%')
+      // Keep the floating tab's background mask above the system navigation area.
+      .padding({
+        bottom: Math.max(MIN_NAVIGATION_CLEARANCE,
+          this.uiContext.px2vp(Math.max(this.systemBottomBarHeight, this.navigationIndicatorHeight)))
+      })
       .alignRules({
         top: { anchor: '__container__', align: VerticalAlign.Top },
         left: { anchor: '__container__', align: HorizontalAlign.Start }

@@ -2,31 +2,31 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "拾序 · 让每一天井然有序"
+      "value": "豆子待办，连接 CalDAV 任务日历，同步待办事项"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "拾序 · 让每一天井然有序"
+      "value": "豆子待办，连接 CalDAV 任务日历，同步待办事项"
     },
     {
       "name": "EntryAbility_label",
-      "value": "拾序"
+      "value": "豆子待办"
     },
     {
       "name": "EntryFormAbility_label",
-      "value": "拾序"
+      "value": "豆子待办"
     },
     {
       "name": "EntryFormAbility_desc",
-      "value": "查看与完成待办，随时拾起生活的秩序"
+      "value": "在桌面查看并完成待办事项"
     },
     {
       "name": "widget_todo_name",
-      "value": "拾序"
+      "value": "豆子待办"
     },
     {
       "name": "widget_todo_desc",
-      "value": "查看与完成待办，随时拾起生活的秩序"
+      "value": "在桌面查看并完成待办事项"
     }
   ]
 }

@@ -61,10 +61,9 @@ struct WidgetCard {
     if (this.hostTextColor.length === 7) {
       const rgb = Number.parseInt(this.hostTextColor.slice(1), 16);
       const luminance = (rgb >> 16) * 299 + ((rgb >> 8) & 255) * 587 + (rgb & 255) * 114;
-      color = luminance > 128000 ? '#FF201B17' : '#FFFFFAED';
+      color = luminance > 128000 ? '#66201B17' : '#73FFFAED';
     }
-    return [{ radius: 3, offsetX: 0, offsetY: 0, color },
-      { radius: 4, offsetX: 0, offsetY: 1, color }];
+    return [{ radius: 3, offsetX: 0, offsetY: 0.5, color }];
   }
 
   private pendingLabel(): string {
@@ -139,7 +138,8 @@ struct WidgetCard {
       Row({ space: 6 }) {
         Image($r('app.media.cat_idle')).width(this.isMini() ? 17 : 22).height(this.isMini() ? 19 : 25)
           .objectFit(ImageFit.Contain).accessibilityLevel('no')
-        Text('拾序')
+        Text($r('app.string.widget_todo_name'))
+          .maxLines(1)
           .fontSize(this.usesCompactVisual() ? 14 : 15)
           .fontWeight(FontWeight.Bold)
           .fontColor(this.tc())
@@ -269,6 +269,7 @@ struct WidgetCard {
     })
     .backgroundColor(widgetMaterialColor(this.widgetBlurStyle))
     .backgroundBlurStyle(widgetMaterialBlur(this.widgetBlurStyle))
+    .border(this.widgetBlurStyle === 'none' ? { width: 0.8, color: $r('app.color.glass_edge') } : { width: 0 })
     .borderRadius(16)
   }
 }

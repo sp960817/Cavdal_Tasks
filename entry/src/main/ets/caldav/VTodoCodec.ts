@@ -198,7 +198,7 @@ export class VTodoCodec {
     const lines: string[] = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Cavdal Tasks//HarmonyOS//EN',
+      'PRODID:-//siiloo//Douzi Todo for HarmonyOS//EN',
       'BEGIN:VTODO',
       `UID:${uid}`,
       `DTSTAMP:${stamp}`,

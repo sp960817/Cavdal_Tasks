@@ -2,8 +2,8 @@
   "forms": [
     {
       "name": "cavdal_tasks",
-      "displayName": "拾序",
-      "description": "CalDAV 待办事项",
+      "displayName": "$string:widget_todo_name",
+      "description": "$string:widget_todo_desc",
       "src": "./ets/widget/WidgetCard.ets",
       "uiSyntax": "arkts",
       "window": {
@@ -19,7 +19,7 @@
       "updateDuration": 1,
       "renderingMode": "fullColor",
       "transparencyEnabled": true,
-      "enableBlurBackground": false,
+      "enableBlurBackground": true,
       "resizable": true,
       "groupId": "1"
     }

@@ -8,6 +8,14 @@ const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
   private mainWindow?: window.Window;
+  private onAvoidAreaChange: Callback<window.AvoidAreaOptions> = (event) => {
+    if (event.type === window.AvoidAreaType.TYPE_SYSTEM) {
+      AppStorage.setOrCreate('statusBarHeight', event.area.topRect.height);
+      AppStorage.setOrCreate('systemBottomBarHeight', event.area.bottomRect.height);
+    } else if (event.type === window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR) {
+      AppStorage.setOrCreate('navigationIndicatorHeight', event.area.bottomRect.height);
+    }
+  };
 
   private static errorText(err: Object): string {
     try {
@@ -66,19 +74,31 @@ export default class EntryAbility extends UIAbility {
 
       try {
         this.mainWindow = windowStage.getMainWindowSync();
-        this.mainWindow.setWindowLayoutFullScreen(true);
-        this.refreshSystemBars();
+        this.mainWindow.setWindowLayoutFullScreen(true).then(() => {
+          this.refreshSystemBars();
+          this.updateAvoidAreas();
+        }).catch((err: Error) => {
+          hilog.error(DOMAIN, 'testTag', 'Failed to prepare main window. Cause: %{public}s',
+            EntryAbility.errorText(err));
+        });
+        this.mainWindow.on('avoidAreaChange', this.onAvoidAreaChange);
+        this.updateAvoidAreas();
       } catch (err) {
         hilog.error(DOMAIN, 'testTag', 'Failed to prepare main window. Cause: %{public}s',
           EntryAbility.errorText(err));
       }
-      try {
-        const area = this.mainWindow?.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-        AppStorage.setOrCreate('statusBarHeight', area !== undefined ? area.topRect.height : 0);
-      } catch (_err) {
-        AppStorage.setOrCreate('statusBarHeight', 0);
-      }
     });
+  }
+
+  private updateAvoidAreas(): void {
+    if (this.mainWindow === undefined) {
+      return;
+    }
+    const systemArea = this.mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+    const indicatorArea = this.mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+    AppStorage.setOrCreate('statusBarHeight', systemArea.topRect.height);
+    AppStorage.setOrCreate('systemBottomBarHeight', systemArea.bottomRect.height);
+    AppStorage.setOrCreate('navigationIndicatorHeight', indicatorArea.bottomRect.height);
   }
 
   onConfigurationUpdate(newConfig: Configuration): void {
@@ -88,6 +108,7 @@ export default class EntryAbility extends UIAbility {
 
   onWindowStageDestroy(): void {
     // Main window is destroyed, release UI related resources
+    this.mainWindow?.off('avoidAreaChange', this.onAvoidAreaChange);
     this.mainWindow = undefined;
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
   }
